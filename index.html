@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Valentine's Date ♡</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Georgia,serif;background:#eee9df;color:#49352f}
+button,input{font:inherit;cursor:pointer}
+.page{max-width:760px;margin:auto;padding:25px 17px 50px}
+.card{background:#faf8f2;border:1px solid #dfd3c5;border-radius:20px;padding:25px 19px;margin-bottom:20px;box-shadow:0 8px 25px #49352f0d}
+.center{text-align:center}.small{font-size:12px;letter-spacing:3px;color:#956c65;text-transform:uppercase}
+h1{font-size:36px;font-weight:normal;line-height:1.2;margin:15px 0}
+h2{font-size:25px;font-weight:normal;margin:8px 0 15px}h3{font-weight:normal}
+p{line-height:1.7}
+button{border:0;border-radius:30px;padding:12px 22px}
+.primary{background:#773d46;color:white}.secondary{background:#e9ded2;color:#603d3b}
+#question{min-height:90vh;display:flex;align-items:center;justify-content:center}
+#invite{display:none}.buttons{display:flex;justify-content:center;gap:12px;margin-top:25px}
+#noBtn{background:#e9ded2;color:#603d3b;position:relative}
+.divider{border:0;border-top:1px solid #e7dcd0;margin:20px 0}
+.search-area{display:flex;gap:8px;margin:18px 0}.search-area input{min-width:0;flex:1;border:1px solid #d8c9bc;border-radius:25px;padding:12px 15px;background:white;color:#49352f}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.filter{background:#eee5da;color:#674a43;padding:8px 14px;font-size:12px}.filter.active{background:#773d46;color:white}
+.destination{border:1px solid #e4d8ca;border-radius:15px;padding:16px;margin:12px 0;background:#fffdf9}
+.destination h3{margin:0 0 7px;font-size:19px}.destination p{font-size:13px;margin:5px 0 12px}
+.tag{color:#956c65;font-size:11px;letter-spacing:1px;text-transform:uppercase}
+.destination-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.destination-actions button{font-size:12px;padding:9px 15px}.view-btn{background:#eee5da;color:#603d3b}.add-btn{background:#773d46;color:white}
+.selected{background:#d9e2d4!important;color:#354b35!important}
+#resultsCount{font-size:12px;color:#927b70}#noResults{display:none;text-align:center;padding:20px;color:#927b70}
+#modal{display:none;position:fixed;inset:0;z-index:10;background:#211815b8;padding:18px;align-items:center;justify-content:center}
+.modal-content{background:#faf8f2;border-radius:20px;max-width:500px;width:100%;padding:23px;max-height:90vh;overflow:auto}
+.modal-content iframe{width:100%;height:230px;border:0;border-radius:12px;margin:12px 0}
+.close{float:right;background:#eee5da;color:#603d3b}.detail-label{font-size:11px;color:#956c65;letter-spacing:2px;text-transform:uppercase}
+.date-details{line-height:2;font-size:14px}.promise{margin-top:15px;width:100%;background:#773d46;color:white}
+#promiseMessage{display:none;padding:15px;text-align:center;color:#773d46;line-height:1.7}
+a{color:#773d46}
+@media(max-width:420px){h1{font-size:31px}.card{padding:21px 15px}}
+</style>
+</head>
+<body>
+<div class="page">
+<section id="question">
+<div class="card center">
+<div class="small">A little question for you</div>
+<h1>Will you be<br>my Valentine?</h1>
+<p>I have something special planned for us.<br>Will you go on a date with me?</p>
+<div class="buttons">
+<button class="primary" onclick="sayYes()">YES ♡</button>
+<button id="noBtn">NO</button>
+</div>
+<p class="small" style="margin-top:25px">choose wisely, my love.</p>
+</div>
+</section>
+<section id="invite">
+<div class="card center">
+<div class="small">February 14, 2027</div>
+<h1>Our Valentine's Date ♡</h1>
+<p>A day made for us, filled with little adventures, good food, laughter and memories.</p>
+<div class="small">You + Me = A Perfect Day</div>
+</div>
+<div class="card">
+<div class="small">Let's plan our day</div><h2>Destination Explorer ♡</h2>
+<p>Pick the places you would love to visit. Explore, find your favorites, and view the details!</p>
+<div class="search-area"><input id="searchInput" placeholder="Find a destination..." onkeydown="if(event.key==='Enter')findPlaces()"><button class="primary" onclick="findPlaces()">FIND</button></div>
+<div class="filters">
+<button class="filter active" onclick="setFilter('All',this)">All</button>
+<button class="filter" onclick="setFilter('Indoor',this)">Indoor</button>
+<button class="filter" onclick="setFilter('Outdoor',this)">Outdoor</button>
+<button class="filter" onclick="setFilter('Food',this)">Food</button>
+<button class="filter" onclick="setFilter('Fun',this)">Fun</button>
+</div>
+<p id="resultsCount">Explore all destinations</p><div id="destinationList"></div><div id="noResults">No destination found. Try another keyword ♡</div>
+<hr class="divider"><h3>Your date wishlist ♡</h3><p id="wishlistText">You haven't picked any destinations yet.</p>
+<button class="secondary" onclick="showWishlist()">VIEW MY DATE PICKS</button>
+</div>
+<div class="card">
+<div class="small">Save the date</div><h2>Our Special Day</h2>
+<div class="date-details">
+<div><span class="detail-label">Date</span><br>Sunday, 14 February 2027</div>
+<div><span class="detail-label">Time</span><br>01.00 PM – 09.00 PM</div>
+<div><span class="detail-label">Dress Code</span><br>MAROON OUTFIT ♡</div>
+<div><span class="detail-label">Plus One</span><br>You, obviously.</div>
+</div>
+</div>
+<div class="card center">
+<div class="small">One little promise</div><h2>So, it's a date?</h2>
+<p>I promise to make this day special and create beautiful memories with you.</p>
+<button class="promise" onclick="makePromise()">I PROMISE TO TAKE YOU ♡</button>
+<div id="promiseMessage">It's a promise then.<br>I'll be waiting, my love. ♡</div>
+</div>
+</section>
+</div>
+<div id="modal" onclick="outsideClose(event)">
+<div class="modal-content">
+<button class="close" onclick="closeModal()">✕</button>
+<div class="small">Destination details</div><h2 id="modalTitle"></h2><p id="modalDescription"></p>
+<div class="tag" id="modalCategory"></div><iframe id="mapFrame" loading="lazy"></iframe>
+<a id="mapLink" href="#" target="_blank">Open in Google Maps ↗</a>
+<button class="promise" id="modalAdd" onclick="addFromModal()">ADD TO MY DATE ♡</button>
+</div></div>
+<script>
+const places=[
+{name:"Jakarta Aquarium & Safari",category:"Indoor",tags:"Indoor Fun",description:"Explore the underwater world together! See beautiful marine animals, penguins, jellyfish and the amazing aquarium tunnel.",query:"Jakarta Aquarium Safari Jakarta"},
+{name:"Sky Rink Ice Skating",category:"Fun",tags:"Indoor Fun",description:"Let's try ice skating together! Hold my hand if you don't know how to skate. This could be fun!",query:"Sky Rink Mall Taman Anggrek Jakarta"},
+{name:"MOJA Museum",category:"Fun",tags:"Indoor Fun",description:"A playful place for pictures, colorful rooms and fun activities. Let's make cute memories together.",query:"MOJA Museum Jakarta"},
+{name:"Tribeca Park",category:"Outdoor",tags:"Outdoor",description:"A lovely outdoor spot for a relaxing walk, little conversations and enjoying the evening atmosphere.",query:"Tribeca Park Central Park Jakarta"},
+{name:"Kota Tua Jakarta",category:"Outdoor",tags:"Outdoor",description:"Explore the old town, beautiful historical buildings, museums and cute photo spots.",query:"Kota Tua Jakarta"},
+{name:"Ancol",category:"Outdoor",tags:"Outdoor",description:"Enjoy the sea breeze, walk together and watch the sunset. A lovely seaside date.",query:"Ancol Jakarta"},
+{name:"Pingoo Restaurant",category:"Food",tags:"Food Indoor",description:"Enjoy a meal together at a restaurant with a penguin-themed experience near Jakarta Aquarium.",query:"Pingoo Restaurant Neo Soho Jakarta"},
+{name:"Central Park Mall",category:"Food",tags:"Food Indoor",description:"Let's explore the mall, find something delicious to eat, get dessert and enjoy our little shopping date.",query:"Central Park Mall Jakarta"},
+{name:"Food & Culinary Date",category:"Food",tags:"Food",description:"A little food adventure! We can choose our favorite meals, snacks, drinks and desserts.",query:"restaurants Central Park Mall Jakarta"}
+];
+let currentFilter="All",selectedPlaces=[],currentPlace=null;
+function renderPlaces(){
+const keyword=document.getElementById("searchInput").value.toLowerCase().trim();
+const filtered=places.filter(p=>(p.name+" "+p.description+" "+p.tags).toLowerCase().includes(keyword)&&(currentFilter==="All"||p.tags.includes(currentFilter)));
+const list=document.getElementById("destinationList");list.innerHTML="";
+document.getElementById("resultsCount").textContent=filtered.length+" destinations found";
+document.getElementById("noResults").style.display=filtered.length?"none":"block";
+filtered.forEach(place=>{
+const chosen=selectedPlaces.includes(place.name),item=document.createElement("div");item.className="destination";
+item.innerHTML=`<div class="tag">${place.category}</div><h3>${place.name}</h3><p>${place.description}</p><div class="destination-actions"><button class="view-btn">VIEW DETAILS</button><button class="add-btn ${chosen?"selected":""}">${chosen?"ADDED ✓":"ADD TO MY DATE ♡"}</button></div>`;
+item.querySelector(".view-btn").onclick=()=>viewPlace(place);item.querySelector(".add-btn").onclick=()=>togglePlace(place);list.appendChild(item);
+});updateWishlist();
+}
+function findPlaces(){renderPlaces()}
+function setFilter(f,b){currentFilter=f;document.querySelectorAll(".filter").forEach(x=>x.classList.remove("active"));b.classList.add("active");renderPlaces()}
+function togglePlace(p){selectedPlaces=selectedPlaces.includes(p.name)?selectedPlaces.filter(n=>n!==p.name):[...selectedPlaces,p.name];renderPlaces()}
+function updateWishlist(){document.getElementById("wishlistText").textContent=selectedPlaces.length?selectedPlaces.join(" ♡ "):"You haven't picked any destinations yet."}
+function showWishlist(){alert(selectedPlaces.length?"YOUR DATE WISHLIST ♡\n\n• "+selectedPlaces.join("\n• "):"Pick your favorite destinations first, my love ♡")}
+function viewPlace(p){currentPlace=p;document.getElementById("modalTitle").textContent=p.name;document.getElementById("modalDescription").textContent=p.description;document.getElementById("modalCategory").textContent=p.category+" DESTINATION";document.getElementById("mapFrame").src="https://maps.google.com/maps?q="+encodeURIComponent(p.query)+"&output=embed";document.getElementById("mapLink").href="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(p.query);document.getElementById("modalAdd").textContent=selectedPlaces.includes(p.name)?"REMOVE FROM MY DATE":"ADD TO MY DATE ♡";document.getElementById("modal").style.display="flex"}
+function addFromModal(){if(currentPlace){togglePlace(currentPlace);document.getElementById("modalAdd").textContent=selectedPlaces.includes(currentPlace.name)?"REMOVE FROM MY DATE":"ADD TO MY DATE ♡"}}
+function closeModal(){document.getElementById("modal").style.display="none";document.getElementById("mapFrame").src=""}
+function outsideClose(e){if(e.target.id==="modal")closeModal()}
+function sayYes(){document.getElementById("question").style.display="none";document.getElementById("invite").style.display="block";window.scrollTo(0,0)}
+function makePromise(){document.getElementById("promiseMessage").style.display="block";document.querySelector(".promise").textContent="PROMISE MADE ♡"}
+const noBtn=document.getElementById("noBtn");
+function moveNo(){noBtn.style.position="fixed";noBtn.style.left=Math.max(10,Math.random()*(innerWidth-100))+"px";noBtn.style.top=Math.max(10,Math.random()*(innerHeight-70))+"px"}
+noBtn.addEventListener("mouseenter",moveNo);noBtn.addEventListener("touchstart",e=>{e.preventDefault();moveNo()});noBtn.addEventListener("click",moveNo);
+renderPlaces();
+</script>
+</body>
+</html>
